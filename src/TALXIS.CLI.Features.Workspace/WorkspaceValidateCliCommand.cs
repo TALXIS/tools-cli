@@ -83,12 +83,12 @@ public sealed class WorkspaceValidateCliCommand : TxcLeafCommand
 
             if (result.Severity == ValidationSeverity.Error)
             {
-                Logger.LogError("{File}{Location}: {Message}", file, location, result.Message);
+                Logger.LogError("{File}{Location}: {Code} {Message}", file, location, result.Code, result.Message);
                 errors++;
             }
             else
             {
-                Logger.LogWarning("{File}{Location}: {Message}", file, location, result.Message);
+                Logger.LogWarning("{File}{Location}: {Code} {Message}", file, location, result.Code, result.Message);
                 warnings++;
             }
         }
