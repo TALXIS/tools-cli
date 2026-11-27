@@ -33,8 +33,11 @@ public static class PrerequisiteChecker
                 UseShellExecute = false,
                 CreateNoWindow = true
             });
-            proc?.WaitForExit(5000);
-            return proc is not null && proc.ExitCode == 0;
+            if (proc is null) return false;
+            // A cold PowerShell start can take longer than a few seconds; reading ExitCode before the process
+            // has exited throws, which used to report an installed pwsh as missing. A process that started is there.
+            if (!proc.WaitForExit(30000)) return true;
+            return proc.ExitCode == 0;
         }
         catch
         {
